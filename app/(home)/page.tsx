@@ -1,36 +1,40 @@
-import { Button } from "@/components/ui/button";
+'use client'
 import {
   Card,
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { PlusIcon } from "lucide-react";
-import Image from "next/image";
 import { AssistantList } from "./components/AssistantList";
-import { NewAssistant } from "./components/NewAssistant";
+import { NewButton } from "./components/NewButton";
+import { useData } from "@/context/DataContext";
 
 export default function Home() {
+
+  const { assistants } = useData();
 
   return (
     <div className=" font-sans">
       <Card>
         <CardHeader>
-          <CardTitle>Asistentes IA+</CardTitle>
-          <CardDescription>Card Description</CardDescription>
-          <CardAction>
-            <NewAssistant />
-          </CardAction>
+          <CardTitle>Asistentes IA</CardTitle>
+          <CardDescription>
+            Gestiona tus asistentes de inteligencia artificial personalizados.
+          </CardDescription>
+          {
+            assistants.length > 0 && (
+              <CardAction>
+                <NewButton />
+              </CardAction>
+            )
+          }
+
         </CardHeader>
         <CardContent>
-          <AssistantList/>
+          <AssistantList />
         </CardContent>
-        <CardFooter>
-          <p>Card Footer</p>
-        </CardFooter>
       </Card>
 
     </div>

@@ -1,12 +1,4 @@
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import AssistantPage from "./components/AssistantPage"
 
 export default async function Page({
   params,
@@ -15,21 +7,5 @@ export default async function Page({
 }) {
   const { id } = await params
 
-  return <div>
-    <Card>
-        <CardHeader>
-          <CardTitle>Asistentes IA+</CardTitle>
-          <CardDescription>Card Description</CardDescription>
-          <CardAction>
-            Y
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          X
-        </CardContent>
-        <CardFooter>
-          <p>Card Footer</p>
-        </CardFooter>
-      </Card>
-  </div>
+  return <AssistantPage id={id} />
 }

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { DataProvider } from "@/context/DataContext";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,11 +32,10 @@ export default function RootLayout({
       >
         <Header />
         <DataProvider>
-          <div className="mx-auto w-4/5">
+          <div className="w-full px-4 sm:px-6 md:px-0 md:max-w-5xl mx-auto py-6">
             {children}
-
           </div>
-
+          <Toaster />
         </DataProvider>
       </body>
     </html>

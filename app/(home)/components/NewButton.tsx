@@ -4,7 +4,7 @@ import { AssistantDialog } from './AssistantDialog';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 
-export const NewAssistant = () => {
+export const NewButton = () => {
     const [open, setOpen] = useState(false);
 
     return (
@@ -17,7 +17,6 @@ export const NewAssistant = () => {
             <AssistantDialog
                 open={open}
                 onOpenChange={setOpen}
-                onSubmit={()=>{}}
             />
         </>
     )

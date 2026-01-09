@@ -9,7 +9,6 @@ export default async function Layout({
 
   return (
     <>
-      <div>ID en layout: {id}</div>
       {children}
     </>
   )

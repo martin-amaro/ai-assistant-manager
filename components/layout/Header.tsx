@@ -2,17 +2,21 @@ import React from 'react'
 
 export const Header = () => {
   return (
-    <div className="w-full bg-white border-b border-b-[#ededed]">
-      <div className="mx-auto w-4/5">
+    <header className="font-mono w-full bg-white border-b border-b-[#ededed]">
+      <div className="mx-auto w-full px-4 sm:px-6 md:px-0 md:max-w-5xl">
         <div className="flex items-center justify-between py-4">
           <div className="text-xl font-bold">IA Manager</div>
           <nav className="space-x-4">
-            <a href="#" className="text-gray-700 hover:text-gray-900">Home</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">About</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">Contact</a>
+            <a
+              href="https://www.github.com/martin-amaro/ai-assistant-manager"
+              target="_blank"
+              className="text-gray-700 hover:text-gray-900"
+            >
+              Source
+            </a>
           </nav>
         </div>
       </div>
-    </div>
+    </header>
   )
 }

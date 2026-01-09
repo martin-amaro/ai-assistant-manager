@@ -28,6 +28,7 @@ import { Stepper } from './Stepper'
 import { Assistant } from '@/lib/types/assistant'
 import { AlertCircle } from 'lucide-react'
 import { useData } from '@/context/DataContext'
+import { toast } from 'sonner'
 
 interface AssistantDialogProps {
     open: boolean
@@ -198,55 +199,55 @@ const ProgressBar = ({ short, medium, long }: { short: number; medium: number; l
 )
 
 export const AssistantDialog = ({ open, onOpenChange, initialData }: Omit<AssistantDialogProps, 'onSubmit'>) => {
-    const [step, setStep] = useState<1 | 2>(1)
-    const [touched, setTouched] = useState<Record<string, boolean>>({})
-    const [form, setForm] = useState<Assistant>(INITIAL_FORM_STATE)
+    const [step, setStep] = useState<1 | 2>(1);
+    const [touched, setTouched] = useState<Record<string, boolean>>({});
+    const [form, setForm] = useState<Assistant>(INITIAL_FORM_STATE);
 
-    const { addAssistant } = useData()
-    const errors = useFormValidation(form, touched, step)
+    const { addAssistant } = useData();
+    const errors = useFormValidation(form, touched, step);
 
     useEffect(() => {
         if (initialData) {
-            setForm({ ...initialData, icon: initialData.icon || '' })
+            setForm({ ...initialData, icon: initialData.icon || '' });
         } else if (open) {
-            setForm(INITIAL_FORM_STATE)
+            setForm(INITIAL_FORM_STATE);
         }
-        setStep(1)
-        setTouched({})
+        setStep(1);
+        setTouched({});
     }, [initialData, open])
 
-    const markAsTouched = (field: string) => setTouched((prev) => ({ ...prev, [field]: true }))
+    const markAsTouched = (field: string) => setTouched((prev) => ({ ...prev, [field]: true }));
 
-    const updateForm = (updates: Partial<Assistant>) => setForm((prev) => ({ ...prev, ...updates }))
+    const updateForm = (updates: Partial<Assistant>) => setForm((prev) => ({ ...prev, ...updates }));
 
     const canProceed = (currentStep: 1 | 2) => {
         if (currentStep === 1) {
-            return form.name.trim().length >= 3 && form.language && form.tone
+            return form.name.trim().length >= 3 && form.language && form.tone;
         }
         const total = form.responseLength.short + form.responseLength.medium + form.responseLength.long
-        return total === 100
+        return total === 100;;
     }
 
     const handleNext = () => {
         setTouched({ name: true, language: true, tone: true })
         if (canProceed(1)) {
-            setStep(2)
-            setTouched((prev) => ({ ...prev, responseLength: false }))
+            setStep(2);
+            setTouched((prev) => ({ ...prev, responseLength: false }));
         }
     }
 
     const handleSubmit = () => {
-        setTouched((prev) => ({ ...prev, responseLength: true }))
-        if (!canProceed(2)) return
+        setTouched((prev) => ({ ...prev, responseLength: true }));
+        if (!canProceed(2)) return;
 
         const assistantData = {
             ...form,
             id: form.id || crypto.randomUUID()
-        }
+        };
 
-        addAssistant(assistantData)
-
-        onOpenChange(false)
+        addAssistant(assistantData);
+        toast.success(initialData ? 'Asistente actualizado correctamente' : 'Asistente creado correctamente');
+        onOpenChange(false);
     }
 
 
@@ -309,8 +310,8 @@ export const AssistantDialog = ({ open, onOpenChange, initialData }: Omit<Assist
                                 <SelectContent>
                                     <SelectItem value="formal">Formal</SelectItem>
                                     <SelectItem value="casual">Casual</SelectItem>
-                                    <SelectItem value="profesional">Profesional</SelectItem>
-                                    <SelectItem value="amigable">Amigable</SelectItem>
+                                    <SelectItem value="professional">Profesional</SelectItem>
+                                    <SelectItem value="friendly">Amigable</SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>

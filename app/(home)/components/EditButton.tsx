@@ -6,7 +6,7 @@ import { AssistantDialog } from './AssistantDialog'
 import { Pencil } from 'lucide-react'
 
 
-export const EditAssistantButton = ({ assistant }: { assistant: Assistant }) => {
+export const EditButton = ({ assistant }: { assistant: Assistant }) => {
     const [editing, setEditing] = useState<Assistant | null>(null)
 
     return (
