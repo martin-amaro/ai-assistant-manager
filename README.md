@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gestión de Asistentes IA
 
-## Getting Started
+Módulo de gestión de asistentes de IA desarrollado para **Funnelhot**. Esta herramienta permite la administración centralizada de agentes virtuales, facilitando su creación, configuración de comportamiento y entrenamiento mediante una interfaz responsive.
 
-First, run the development server:
+## Demo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+[Demo en vivo](https://ai-assistant-manager.vercel.app/)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Instalación
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clonar el repositorio**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    ```bash
+    git clone https://www.github.com/martin-amaro/ai-assistant-manager.git
+    cd ai-assistant-manager
+    ```
 
-## Learn More
+2. **Instalar dependecias e iniciar el servidor**
 
-To learn more about Next.js, take a look at the following resources:
+    ```bash
+    npm i
+    npm run dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Acceso**: Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **API de Gemini:** Para utilizar el chat, se debe establecer la variable `GEMINI_API_KEY` con su respectiva clave en un archivo `.env`.
 
-## Deploy on Vercel
+    ```bash
+    GEMINI_API_KEY=
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Funcionalidades implementadas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Listado de asistentes
+- Menu de acciones (Editar, Eliminar, Entrenar)
+- Diálogo Crear / Editar Asistente
+- Estado vacío cuando no existen asistentes
+- Actualización inmediata de la UI al crear, editar o eliminar
+- Mensajes de confirmación
+- Chat funcional utilizando la API de Gemini.
+
+## Stack Técnico y Decisiones
+
+- **Next.js (App Router):** Utilizado para aprovechar el sistema de rutas moderno y la optimización de carga
+- **TypeScript:** Implementado para garantizar un tipado fuerte en las interfaces de los asistentes (Nombre, Idioma, Tono, etc.).
+- **shadcn/ui:** Componentes de UI reutilizables para agilizar el desarrollo del interfaz, construidos con Radix UI y TailwindCSS.
+- **LocalStorage:** Se eligió para la persistencia de datos local, permitiendo que la información del entrenamiento y los asistentes permanezca tras refrescar el navegador.
+- **TailwindCSS:** Para lograr un diseño limpio, moderno y adaptado a dispositivos móviles y escritorio.
+- **clsx:** Utilizada para la gestión condicional de clases CSS, mejorando la legibilidad del código de estilos dinámicos.
+- **Lucide:** Librería de iconos SVG utilizados para mejorar la experiencia visual de la interfaz.
+
+## Tiempo aproximado de dedicación
+
+Actualmente me encuentro de viaje, por lo que el desarrollo del proyecto se vio condicionado por limitaciones de tiempo, entorno y conectividad. Inicié el trabajo en la madrugada del 09/01/2026, mientras me encontraba en traslado, lo que redujo significativamente el avance inicial. Durante la mañana del mismo día, solo pude dedicarle un tiempo muy limitado debido a la falta de un espacio adecuado y de acceso continuo a internet.
+
+Soy consciente de que el proyecto aún tiene varios detalles por pulir y mejorar. Sin embargo, las circunstancias en las que me encuentro dificultaron considerablemente un desarrollo más completo y refinado.
+
+Como ideas pendientes de implementación, destaco:
+
+- Una barra de búsqueda y filtros para la lista de asistentes.
+- Botones para alternar la visualización entre lista y grid, mejorando la experiencia de usuario.
+- Mejor manejo de errores
+- Pantallas de carga
+
+Muchas gracias por la oportunidad.

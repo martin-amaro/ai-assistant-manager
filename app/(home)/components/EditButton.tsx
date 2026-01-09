@@ -19,7 +19,6 @@ export const EditButton = ({ assistant }: { assistant: Assistant }) => {
                 open={!!editing}
                 onOpenChange={(open) => !open && setEditing(null)}
                 initialData={editing}
-                onSubmit={() => { }}
             />
         </>
     )
