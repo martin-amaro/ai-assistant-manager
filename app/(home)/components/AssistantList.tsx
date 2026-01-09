@@ -1,4 +1,5 @@
-import React from 'react'
+'use client'
+import React, { useEffect } from 'react'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,29 +13,14 @@ import {
 } from "@/components/ui/item"
 import Image from 'next/image'
 import { BotMessageSquare, BrainCircuit, Pencil, Trash } from 'lucide-react'
+import { useData } from '@/context/DataContext'
+import { ButtonGroup } from '@/components/ui/button-group'
+import { EditAssistantButton } from './EditAssistantButton'
+import Link from 'next/link'
 
 export const AssistantList = () => {
+    const { assistants, addAssistant } = useData();
 
-    const assistants = [
-        {
-            name: "Asistente de Ventas",
-            tone: "Profesional",
-            language: "Español",
-            duration: "3:45",
-        },
-        {
-            name: "Coffee Shop Conversations",
-            tone: "The Morning Brew",
-            language: "Urban Stories",
-            duration: "4:05",
-        },
-        {
-            name: "Digital Rain",
-            tone: "Cyber Symphony",
-            language: "Binary Beats",
-            duration: "3:30",
-        },
-    ]
     return (
         <div className="flex w-full flex-col gap-6">
             <ItemGroup className="gap-4">
@@ -42,13 +28,11 @@ export const AssistantList = () => {
                     <Item key={ai.name} variant="outline" asChild role="listitem">
                         <a href="#">
                             <ItemMedia variant="image">
-                                <img
-                                    src={`https://github.com/evilrabbit.png`}
-                                    alt={ai.name}
-                                    width={32}
-                                    height={32}
-                                    className="object-cover grayscale"
-                                />
+                                <div className='flex items-center justify-center size-10 rounded-sm bg-blue-200 text-2xl text-shadow-sm text-shadow-black/15'>
+                                    {ai.icon || '🔶'}
+                                </div>
+
+
                             </ItemMedia>
                             <ItemContent>
                                 <ItemTitle className="line-clamp-1">
@@ -59,15 +43,17 @@ export const AssistantList = () => {
                             </ItemContent>
                             <ItemContent className="flex-none text-center">
                                 <div className="flex justify-center gap-2 ">
-                                    <Button variant="outline">
-                                        <Pencil />
-                                    </Button>
-                                    <Button variant="outline">
-                                        <BotMessageSquare />
-                                    </Button>
-                                    <Button variant="outline">
-                                        <Trash />
-                                    </Button>
+                                    <ButtonGroup>
+                                        <EditAssistantButton assistant={ai} />
+                                        <Button asChild variant="outline" title="Entrenar asistente">
+                                            {/* <Link href={`/${ai.id}`}> */}
+                                                <BotMessageSquare />
+                                            {/* </Link> */}
+                                        </Button>
+                                        <Button variant="outline" title="Eliminar asistente">
+                                            <Trash />
+                                        </Button>
+                                    </ButtonGroup>
                                 </div>
                             </ItemContent>
                         </a>

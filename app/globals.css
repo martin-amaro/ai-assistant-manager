@@ -120,3 +120,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+* {
+  -webkit-user-drag: none;
+}
+
+button, a {
+  --webkit-user-drag: none;
+  @apply cursor-pointer select-none;
+}

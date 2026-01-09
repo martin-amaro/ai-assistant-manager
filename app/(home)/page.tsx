@@ -11,8 +11,10 @@ import {
 import { PlusIcon } from "lucide-react";
 import Image from "next/image";
 import { AssistantList } from "./components/AssistantList";
+import { NewAssistant } from "./components/NewAssistant";
 
 export default function Home() {
+
   return (
     <div className=" font-sans">
       <Card>
@@ -20,10 +22,7 @@ export default function Home() {
           <CardTitle>Asistentes IA+</CardTitle>
           <CardDescription>Card Description</CardDescription>
           <CardAction>
-            <Button variant={"outline"}>
-              Agregar
-              <PlusIcon />
-            </Button>
+            <NewAssistant />
           </CardAction>
         </CardHeader>
         <CardContent>
